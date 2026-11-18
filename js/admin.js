@@ -1176,9 +1176,6 @@ async function deleteGalleryPhoto(id) {
     if (!photo || !confirm('Удалить фото из галереи и из Storage?')) return;
     try {
         await window.BuhloSupabase.deleteGalleryPhoto(id);
-        await window.BuhloSupabase.deleteStorageFiles([photo.path, photo.thumb_path]).catch(error => {
-            console.warn('Файлы фото не удалены из Storage:', error.message);
-        });
         await loadAdminGallery();
         setGalleryPhotoStatus('Фото удалено.');
     } catch (error) {

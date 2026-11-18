@@ -532,7 +532,9 @@
             throw new Error('база не удалила запись (нет прав или её уже нет)');
         }
         const files = (photos || []).flatMap(photo => [photo.path, photo.thumb_path]);
-        await deleteStorageFiles(files).catch(() => {});
+        await deleteStorageFiles(files).catch(error => {
+            console.warn('Файлы инфо-поста не удалены из Storage:', error.message);
+        });
     }
 
     async function deleteGalleryPhoto(id) {
@@ -543,6 +545,9 @@
         if (!Array.isArray(deleted) || !deleted.length) {
             throw new Error('база не удалила фото (нет прав или его уже нет)');
         }
+        await deleteStorageFiles([deleted[0].path, deleted[0].thumb_path]).catch(error => {
+            console.warn('Файлы фото не удалены из Storage:', error.message);
+        });
     }
 
     async function uploadStorageFile(path, blob) {

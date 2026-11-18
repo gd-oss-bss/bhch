@@ -34,8 +34,7 @@
 - Использовать полный `crypto.randomUUID()` без `.slice(0, 8)` для имён файлов.
 
 ### 7. Каскадное удаление файлов из Storage
-- При удалении фото галереи (`deleteGalleryPhoto`) и инфо-поста (`deleteInfoPost`) дополнительно удалять соответствующие файлы из Supabase Storage.
-- Использовать `deleteStorageFiles()` для `path` и `thumb_path`.
+- [x] При удалении фото галереи (`deleteGalleryPhoto`) и инфо-поста (`deleteInfoPost`) дополнительно удалять соответствующие файлы из Supabase Storage через `deleteStorageFiles()` для `path` и `thumb_path`.
 
 ### 8. Добавить защитные заголовки / CSP
 - Добавить `<meta http-equiv="Content-Security-Policy" ...>` в `index.html`, `pages/admin.html`, `pages/member.html`.
