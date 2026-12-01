@@ -435,13 +435,33 @@ function renderEventLink(value, label) {
     return `<a class="event-location-link" href="${escapeHtml(url.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(linkLabel)}</a>`;
 }
 
-const ADMIN_LIST_LIMIT = 5;
+const ADMIN_LIST_LIMIT = 3;
+
+function bindCollapsibleSummaries() {
+    document.querySelectorAll('details.list-more').forEach(details => {
+        if (details.dataset.summaryBound === 'true') return;
+        details.dataset.summaryBound = 'true';
+        const summary = details.querySelector(':scope > summary');
+        const expandedText = summary?.dataset.expandedText;
+        const collapsedText = summary?.dataset.collapsedText;
+        if (!summary || !expandedText || !collapsedText) return;
+
+        const updateSummary = () => {
+            summary.textContent = details.open ? expandedText : collapsedText;
+        };
+        details.addEventListener('toggle', updateSummary);
+        updateSummary();
+    });
+}
 
 function renderCollapsibleList(items, renderItem) {
     const head = items.slice(0, ADMIN_LIST_LIMIT).map(renderItem).join('');
     if (items.length <= ADMIN_LIST_LIMIT) return head;
     const rest = items.slice(ADMIN_LIST_LIMIT).map((item, offset) => renderItem(item, offset + ADMIN_LIST_LIMIT)).join('');
-    return `${head}<details class="list-more"><summary>Показать остальные (${items.length - ADMIN_LIST_LIMIT})</summary>${rest}</details>`;
+    const collapsedText = `Развернуть (${items.length - ADMIN_LIST_LIMIT})`;
+    const expandedText = 'Свернуть';
+    queueMicrotask(bindCollapsibleSummaries);
+    return `${head}<details class="list-more"><summary data-collapsed-text="${escapeHtml(collapsedText)}" data-expanded-text="${escapeHtml(expandedText)}">${escapeHtml(collapsedText)}</summary>${rest}</details>`;
 }
 
 function renderAdminBirthdays() {
@@ -1228,7 +1248,7 @@ function renderAdminUsers() {
     const list = document.getElementById('users-list');
     const formatDateTime = value => value ? new Date(value).toLocaleString('ru-RU') : '—';
     list.innerHTML = appUsers.length
-        ? appUsers.map((user, index) => `
+        ? renderCollapsibleList(appUsers, (user, index) => `
             <div class="event-item">
                 <h4>${escapeHtml(user.username || '(без имени)')}</h4>
                 <div class="event-meta">
@@ -1245,7 +1265,7 @@ function renderAdminUsers() {
                     ${user.role === 'admin' ? '' : `<button type="button" class="danger" onclick="deleteAdminUser(${index})">Удалить</button>`}
                 </div>
             </div>
-        `).join('')
+        `)
         : '<div class="empty">Пользователей пока нет.</div>';
 }
 
@@ -1307,21 +1327,22 @@ async function loadAdminInfo() {
 
 function renderAdminInfo() {
     const list = document.getElementById('info-posts-list');
+    const canEdit = !!window.BuhloSupabase.isInfoEditor;
     list.innerHTML = appInfoPosts.length
-        ? appInfoPosts.map((post, index) => `
+        ? renderCollapsibleList(appInfoPosts, (post, index) => `
             <div class="event-item">
                 <h4>${escapeHtml(post.title)}</h4>
                 <div class="event-meta">
                     <span class="tag">${new Date(post.created_at).toLocaleString('ru-RU')}</span>
-                    <span class="tag">Картинок: ${post.photos.length}</span>
-                    ${post.link_url ? `<span class="tag">${escapeHtml(post.link_url)}</span>` : ''}
+                    ${canEdit ? `<span class="tag">Картинок: ${Array.isArray(post.photos) ? post.photos.length : 0}</span>
+                    ${post.link_url ? `<span class="tag">${escapeHtml(post.link_url)}</span>` : ''}` : ''}
                 </div>
-                ${post.body ? `<p>${escapeHtml(post.body)}</p>` : ''}
+                ${canEdit && post.body ? `<p>${escapeHtml(post.body)}</p>` : ''}
                 <div class="event-actions">
                     <button type="button" class="danger" onclick="deleteInfoPostAdmin(${index})">Удалить</button>
                 </div>
             </div>
-        `).join('')
+        `)
         : '<div class="empty">Записей пока нет.</div>';
 }
 
