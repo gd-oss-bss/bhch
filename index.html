@@ -60,9 +60,43 @@
         </header>
 
         <div class="container">
-            <div class="hero">
-                <h1>БУХЛОЧАТ</h1>
-                <p>Официальный хаб душевных встреч и хорошего настроения</p>
+            <div class="page-intro">
+                <div class="hero">
+                    <h1>БУХЛОЧАТ</h1>
+                    <p>Официальный хаб душевных встреч и хорошего настроения</p>
+                </div>
+                <aside id="weather-widget" class="weather-widget" aria-label="Погода в вашем местоположении">
+                    <div class="weather-card">
+                        <div class="weather-header">
+                            <div>
+                                <p id="weather-location" class="weather-location">Определяем местоположение…</p>
+                                <p id="weather-updated" class="weather-updated" role="status">Загрузка погоды…</p>
+                            </div>
+                            <span id="weather-icon" class="weather-icon" aria-hidden="true">⌛</span>
+                        </div>
+                        <button id="weather-toggle" class="weather-toggle" type="button" aria-expanded="false" aria-controls="weather-details" aria-live="polite" disabled>
+                            <span id="weather-temperature" class="weather-temperature">—</span>
+                            <span id="weather-description" class="weather-description">Загрузка…</span>
+                            <span class="weather-chevron" aria-hidden="true">⌄</span>
+                        </button>
+                        <p id="weather-error" class="weather-error" role="alert" hidden></p>
+                        <button id="weather-retry" class="weather-retry" type="button" hidden>Повторить загрузку</button>
+                        <form id="weather-city-form" class="weather-city-form" hidden>
+                            <label for="weather-city">Геолокация недоступна. Укажите город:</label>
+                            <div class="weather-city-search">
+                                <input id="weather-city" name="city" type="search" minlength="2" autocomplete="address-level2" placeholder="Например, Минск" required />
+                                <button id="weather-city-search" type="submit">Найти</button>
+                            </div>
+                            <p id="weather-city-status" class="weather-city-status" role="status" hidden></p>
+                            <label id="weather-city-results-label" for="weather-city-results" hidden>Выберите город:</label>
+                            <select id="weather-city-results" hidden></select>
+                            <button id="weather-city-use" class="weather-city-use" type="button" hidden>Показать погоду</button>
+                        </form>
+                        <dl id="weather-details" class="weather-details" hidden></dl>
+                        <a class="weather-source" href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Источник: Open-Meteo</a>
+                        <p class="weather-privacy">Координаты передаются сервису для запроса погоды.</p>
+                    </div>
+                </aside>
             </div>
 
             <section id="events-sec">
