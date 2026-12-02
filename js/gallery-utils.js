@@ -20,11 +20,17 @@ window.isHeicGalleryImage = function(file) {
         || ['heic', 'heif', 'heics', 'heifs'].includes(extension);
 };
 
+window.isJpegGalleryImage = function(file) {
+    const extension = file.name.split('.').pop().toLowerCase();
+    return file.type.toLowerCase() === 'image/jpeg' || ['jpg', 'jpeg'].includes(extension);
+};
+
 window.getGalleryUploadError = function(file) {
-    if (!GALLERY_UPLOAD_TYPES[file.type] && !window.isHeicGalleryImage(file)) {
+    const isJpeg = window.isJpegGalleryImage(file);
+    if (!GALLERY_UPLOAD_TYPES[file.type] && !isJpeg && !window.isHeicGalleryImage(file)) {
         return 'поддерживаются JPG, PNG, WebP, GIF, HEIC и HEIF';
     }
-    if (file.size > GALLERY_MAX_UPLOAD_BYTES) {
+    if (file.size > GALLERY_MAX_UPLOAD_BYTES && !isJpeg) {
         return 'размер файла не должен превышать 10 МБ';
     }
     return '';
@@ -87,7 +93,9 @@ window.prepareGalleryUpload = async function(file) {
     if (validationError) throw new Error(validationError);
 
     if (!window.isHeicGalleryImage(file)) {
-        return { blob: file, extension: GALLERY_UPLOAD_TYPES[file.type] };
+        const extension = GALLERY_UPLOAD_TYPES[file.type] || 'jpg';
+        const blob = window.isJpegGalleryImage(file) ? await fitJpegToUploadLimit(file) : file;
+        return { blob, extension };
     }
 
     const convert = await loadHeicConverter();

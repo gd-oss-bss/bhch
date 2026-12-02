@@ -60,7 +60,7 @@ Admin backups live in the private Supabase Storage bucket `BHCH_DATA` (folder `d
 ## Deployment and gallery
 
 Supabase is the source of truth. The Pages workflow does not publish `data/` or `gallery/`. Gallery photos are read from the Storage bucket `BHCH_DATA` (folder `gallery/`); run `supabase/schema.sql` to allow public read of that folder only.
-Member photo uploads are limited by Storage RLS to existing gallery categories; the 10 MB limit is set on the bucket, and image types (JPEG/PNG/WebP/GIF/HEIC/HEIF) are checked by the client only, because the bucket also holds JSON backups. HEIC/HEIF photos are converted to JPG in the browser and compressed if needed to fit the limit. The signup profile trigger reads the requested username from Auth user metadata; `user_profiles.role` is assigned by the database and is not writable from the browser.
+Member photo uploads are limited by Storage RLS to existing gallery categories; the 10 MB limit is set on the bucket, and image types (JPEG/PNG/WebP/GIF/HEIC/HEIF) are checked by the client only, because the bucket also holds JSON backups. HEIC/HEIF photos are converted to JPG in the browser, and JPEG files over 10 MB are compressed to fit the limit. The signup profile trigger reads the requested username from Auth user metadata; `user_profiles.role` is assigned by the database and is not writable from the browser.
 
 ## Hub entry questions
 
@@ -73,7 +73,7 @@ Event registration requires an authenticated Supabase account; guest access thro
 
 - Таблицы gallery_categories и gallery_photos (чтение публичное; участники могут только добавлять, администраторы также редактируют и удаляют).
 - Файлы в приватном бакете BHCH_DATA: gallery/<category_id>/<имя> и превью gallery/<category_id>/thumbs/<имя>.jpg; превью создаётся в браузере админа.
-- Зарегистрированные участники и администраторы могут создавать категории и загружать фото (JPG/PNG/WebP/GIF/HEIC/HEIF, до 10 МБ); HEIC/HEIF преобразуются в JPG и при необходимости сжимаются до лимита. Изменение и удаление записей остаётся только у администраторов. Старые файлы в корне gallery/ нужно перезалить через админку.
+- Зарегистрированные участники и администраторы могут создавать категории и загружать фото (JPG/PNG/WebP/GIF/HEIC/HEIF); HEIC/HEIF преобразуются в JPG, а JPEG больше 10 МБ сжимаются до лимита. Изменение и удаление записей остаётся только у администраторов. Старые файлы в корне gallery/ нужно перезалить через админку.
 - На главной - горизонтальная фотоплёнка по категориям, по клику оригинал грузится из Storage.
 - Для работы запустить supabase/schema.sql (таблицы, RLS, политика удаления в Storage).
 
