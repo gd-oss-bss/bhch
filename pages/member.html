@@ -103,9 +103,9 @@
                     <label for="member-photo-category">Категория</label>
                     <select id="member-photo-category" required></select>
                     <input type="text" id="member-photo-caption" placeholder="Подпись (необязательно)" maxlength="200" />
-                    <input type="file" id="member-photo-files" accept="image/jpeg,image/png,image/webp,image/gif" multiple required />
+                    <input type="file" id="member-photo-files" accept="image/jpeg,image/png,image/webp,image/gif,image/heic,image/heif,image/heic-sequence,image/heif-sequence,.heic,.heif,.heics,.heifs" multiple required />
                     <button type="submit">Загрузить фотографии</button>
-                    <p class="member-help">JPG, PNG, WebP или GIF до 10 МБ на файл.</p>
+                    <p class="member-help">JPG, PNG, WebP, GIF, HEIC или HEIF до 10 МБ на файл. HEIC/HEIF автоматически преобразуются в JPG.</p>
                     <p id="member-photo-status" class="member-status" role="status" aria-live="polite"></p>
                 </form>
             </div>

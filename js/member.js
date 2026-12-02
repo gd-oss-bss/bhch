@@ -1,11 +1,3 @@
-const MEMBER_GALLERY_MAX_BYTES = 10 * 1024 * 1024;
-const MEMBER_GALLERY_TYPES = {
-    'image/jpeg': 'jpg',
-    'image/png': 'png',
-    'image/webp': 'webp',
-    'image/gif': 'gif'
-};
-
 let hubQuestion = null;
 let memberEvents = [];
 let editingMemberEventId = null;
@@ -322,21 +314,22 @@ async function uploadMemberGalleryPhotos() {
 
     if (!categoryId) return setMemberStatus(statusId, 'Сначала выберите категорию.', true);
     if (!files.length) return setMemberStatus(statusId, 'Выберите хотя бы один файл.', true);
-    const invalid = files.find(file => !MEMBER_GALLERY_TYPES[file.type] || file.size > MEMBER_GALLERY_MAX_BYTES);
+    const invalid = files.find(file => window.getGalleryUploadError(file));
     if (invalid) {
-        return setMemberStatus(statusId, `Файл «${invalid.name}» не подходит: нужен JPG, PNG, WebP или GIF до 10 МБ.`, true);
+        return setMemberStatus(statusId, `Файл «${invalid.name}» не подходит: ${window.getGalleryUploadError(invalid)}.`, true);
     }
 
     button.disabled = true;
     let uploaded = 0;
     try {
         for (const file of files) {
-            setMemberStatus(statusId, `Загрузка ${uploaded + 1} из ${files.length}: ${file.name}`);
+            setMemberStatus(statusId, `${window.isHeicGalleryImage(file) ? 'Подготовка JPG' : 'Загрузка'} ${uploaded + 1} из ${files.length}: ${file.name}`);
+            const prepared = await window.prepareGalleryUpload(file);
             const key = `${Date.now()}-${crypto.randomUUID().slice(0, 8)}`;
-            const path = `gallery/${categoryId}/${key}.${MEMBER_GALLERY_TYPES[file.type]}`;
+            const path = `gallery/${categoryId}/${key}.${prepared.extension}`;
             const thumbPath = `gallery/${categoryId}/thumbs/${key}.jpg`;
-            const thumb = await window.createGalleryThumbnail(file);
-            await window.BuhloSupabase.uploadStorageFile(path, file);
+            const thumb = await window.createGalleryThumbnail(prepared.blob);
+            await window.BuhloSupabase.uploadStorageFile(path, prepared.blob);
             try {
                 await window.BuhloSupabase.uploadStorageFile(thumbPath, thumb);
                 await window.BuhloSupabase.createGalleryPhoto({ category_id: categoryId, path, thumb_path: thumbPath, caption });

@@ -174,11 +174,11 @@
                 <h3>Загрузить фото</h3>
                 <select id="gallery-upload-category"></select>
                 <input type="text" id="gallery-upload-caption" placeholder="Подпись (необязательно, для всех выбранных фото)" maxlength="200" />
-                <input type="file" id="gallery-upload-files" accept="image/jpeg,image/png,image/webp,image/gif" multiple />
+                <input type="file" id="gallery-upload-files" accept="image/jpeg,image/png,image/webp,image/gif,image/heic,image/heif,image/heic-sequence,image/heif-sequence,.heic,.heif,.heics,.heifs" multiple />
                 <div class="admin-actions">
                     <button type="button" id="upload-gallery-button" onclick="uploadGalleryPhotos()">📤 Загрузить в Storage</button>
                 </div>
-                <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 12px;">JPG, PNG, WebP или GIF до 10 МБ. Для каждого фото автоматически создаётся уменьшенная копия для плёнки; оригинал открывается по клику.</p>
+                <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 12px;">JPG, PNG, WebP, GIF, HEIC или HEIF до 10 МБ. HEIC/HEIF преобразуются в JPG; при необходимости JPG сжимается до лимита. Для каждого фото автоматически создаётся уменьшенная копия для плёнки; оригинал открывается по клику.</p>
                 <div id="gallery-photo-status" class="status-message hidden" role="status" aria-live="polite"></div>
             </section>
 
@@ -193,11 +193,11 @@
                     <input type="text" id="info-title" placeholder="Заголовок*" maxlength="200" />
                     <textarea id="info-body" placeholder="Текст" maxlength="5000"></textarea>
                     <input type="url" id="info-link" placeholder="Ссылка (если есть): https://…" maxlength="500" />
-                    <input type="file" id="info-files" accept="image/jpeg,image/png,image/webp,image/gif" multiple />
+                    <input type="file" id="info-files" accept="image/jpeg,image/png,image/webp,image/gif,image/heic,image/heif,image/heic-sequence,image/heif-sequence,.heic,.heif,.heics,.heifs" multiple />
                     <div class="admin-actions">
                         <button type="button" id="info-add-button" onclick="addInfoPost()">📌 Опубликовать</button>
                     </div>
-                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 12px;">Картинки (JPG, PNG, WebP, GIF до 10 МБ) попадают в категорию галереи «🍉Инфо от Арбузика🍉».</p>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 12px;">Картинки (JPG, PNG, WebP, GIF, HEIC или HEIF до 10 МБ; HEIC/HEIF преобразуются в JPG) попадают в категорию галереи «🍉Инфо от Арбузика🍉».</p>
                 </div>
                 <p id="info-readonly-note" class="hidden" style="color: var(--text-muted);">Добавлять записи может только Арбузик. Удалять может любой администратор.</p>
                 <div id="info-posts-list" class="event-list"></div>
