@@ -60,9 +60,31 @@
         </header>
 
         <div class="container">
-            <div class="hero">
-                <h1>БУХЛОЧАТ</h1>
-                <p>Официальный хаб душевных встреч и хорошего настроения</p>
+            <div class="page-intro">
+                <div class="hero">
+                    <h1>БУХЛОЧАТ</h1>
+                    <p>Официальный хаб душевных встреч и хорошего настроения</p>
+                </div>
+                <aside id="weather-widget" class="weather-widget" aria-label="Погода в Минске">
+                    <div class="weather-card">
+                        <div class="weather-header">
+                            <div>
+                                <p class="weather-location">Минск</p>
+                                <p id="weather-updated" class="weather-updated" role="status">Загрузка погоды…</p>
+                            </div>
+                            <span id="weather-icon" class="weather-icon" aria-hidden="true">⌛</span>
+                        </div>
+                        <button id="weather-toggle" class="weather-toggle" type="button" aria-expanded="false" aria-controls="weather-details" aria-live="polite" disabled>
+                            <span id="weather-temperature" class="weather-temperature">—</span>
+                            <span id="weather-description" class="weather-description">Загрузка…</span>
+                            <span class="weather-chevron" aria-hidden="true">⌄</span>
+                        </button>
+                        <p id="weather-error" class="weather-error" role="alert" hidden></p>
+                        <button id="weather-retry" class="weather-retry" type="button" hidden>Повторить загрузку</button>
+                        <dl id="weather-details" class="weather-details" hidden></dl>
+                        <a class="weather-source" href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Источник: Open-Meteo</a>
+                    </div>
+                </aside>
             </div>
 
             <section id="events-sec">
