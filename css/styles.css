@@ -259,6 +259,7 @@ header {
     color: var(--text-main);
     font-size: 1rem;
     font-weight: 700;
+    overflow-wrap: anywhere;
 }
 
 .weather-updated {
@@ -357,6 +358,59 @@ header {
     font-size: 0.85rem;
 }
 
+#weather-city-form {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+}
+
+#weather-city-form[hidden] {
+    display: none;
+}
+
+#weather-city-form label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+.weather-city-search {
+    display: flex;
+    gap: 8px;
+}
+
+.weather-city-search input {
+    min-width: 0;
+    margin: 0;
+    padding: 9px 10px;
+}
+
+.weather-city-search button {
+    width: auto;
+    padding: 8px 12px;
+    white-space: nowrap;
+}
+
+#weather-city-results {
+    margin-bottom: 10px;
+    padding: 9px 10px;
+}
+
+.weather-city-use {
+    padding: 9px 10px;
+}
+
+.weather-city-status {
+    margin-top: 8px;
+    color: var(--text-muted);
+    font-size: 0.82rem;
+}
+
+.weather-city-status[hidden] {
+    display: none;
+}
+
 .weather-source {
     display: inline-block;
     margin-top: 12px;
@@ -367,6 +421,12 @@ header {
 
 .weather-source:hover {
     color: var(--accent);
+}
+
+.weather-privacy {
+    margin-top: 4px;
+    color: var(--text-muted);
+    font-size: 0.72rem;
 }
 
 .nav-container {
