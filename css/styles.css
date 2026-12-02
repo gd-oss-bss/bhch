@@ -318,6 +318,70 @@ header {
     transform: rotate(180deg);
 }
 
+.weather-week-toggle {
+    margin-top: 10px;
+    padding: 9px 10px;
+    color: #ffd65c;
+    background: rgba(245, 158, 11, 0.12);
+    border: 1px solid rgba(245, 158, 11, 0.4);
+    box-shadow: none;
+    font-size: 0.88rem;
+}
+
+.weather-week-toggle:hover {
+    background: rgba(245, 158, 11, 0.22);
+    box-shadow: none;
+}
+
+.weather-week-toggle[hidden],
+.weather-week-forecast[hidden] {
+    display: none;
+}
+
+.weather-week-forecast {
+    max-height: 260px;
+    margin-top: 10px;
+    overflow-y: auto;
+}
+
+.weather-forecast-day {
+    display: grid;
+    grid-template-columns: minmax(64px, 0.75fr) minmax(0, 1.4fr) auto;
+    gap: 5px 8px;
+    align-items: center;
+    padding: 9px 2px;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.82rem;
+}
+
+.weather-forecast-day:last-child {
+    border-bottom: 0;
+}
+
+.weather-forecast-date {
+    color: var(--text-main);
+    font-weight: 700;
+    text-transform: capitalize;
+}
+
+.weather-forecast-condition {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    color: var(--text-muted);
+}
+
+.weather-forecast-temperatures {
+    color: var(--accent);
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.weather-forecast-precipitation {
+    grid-column: 2 / -1;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+}
+
 .weather-details {
     display: grid;
     grid-template-columns: 1fr auto;
