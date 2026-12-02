@@ -396,6 +396,54 @@ function renderWeatherDetails(weather) {
     details.hidden = rows.length === 0 || toggle?.getAttribute('aria-expanded') !== 'true';
 }
 
+function renderWeatherForecast(weather) {
+    const forecast = document.getElementById('weather-week-forecast');
+    const toggle = document.getElementById('weather-week-toggle');
+    const daily = weather.daily;
+    const dailyUnits = weather.daily_units;
+    if (!forecast || !toggle || !daily?.time?.length ||
+        !Array.isArray(daily.weather_code) ||
+        !Array.isArray(daily.temperature_2m_max) ||
+        !Array.isArray(daily.temperature_2m_min)) {
+        throw new Error('Ответ Open-Meteo не содержит недельный прогноз');
+    }
+
+    forecast.replaceChildren();
+    daily.time.forEach((date, index) => {
+        const [year, month, day] = date.split('-').map(Number);
+        const dateValue = new Date(year, month - 1, day);
+        const dayLabel = new Intl.DateTimeFormat('ru-RU', {
+            weekday: 'short',
+            day: 'numeric',
+            month: 'short'
+        }).format(dateValue);
+        const [condition, icon] = getWeatherCondition(daily.weather_code[index], true);
+        const row = document.createElement('div');
+        row.className = 'weather-forecast-day';
+
+        const dateLabel = document.createElement('span');
+        dateLabel.className = 'weather-forecast-date';
+        dateLabel.textContent = dayLabel;
+
+        const weatherLabel = document.createElement('span');
+        weatherLabel.className = 'weather-forecast-condition';
+        weatherLabel.textContent = `${icon} ${condition}`;
+
+        const temperatures = document.createElement('span');
+        temperatures.className = 'weather-forecast-temperatures';
+        temperatures.textContent = `${formatWeatherValue(daily.temperature_2m_min[index], dailyUnits.temperature_2m_min)} / ${formatWeatherValue(daily.temperature_2m_max[index], dailyUnits.temperature_2m_max)}`;
+
+        const precipitation = document.createElement('span');
+        precipitation.className = 'weather-forecast-precipitation';
+        const probability = daily.precipitation_probability_max?.[index];
+        precipitation.textContent = typeof probability === 'number' ? `Осадки ${probability}%` : '';
+
+        row.append(dateLabel, weatherLabel, temperatures, precipitation);
+        forecast.append(row);
+    });
+    toggle.hidden = false;
+}
+
 function showWeatherCityForm(message) {
     const form = document.getElementById('weather-city-form');
     const updated = document.getElementById('weather-updated');
@@ -524,6 +572,10 @@ function selectWeatherCity(index) {
     document.getElementById('weather-widget').setAttribute('aria-label', `Погода: ${weatherLocation.label}`);
     document.getElementById('weather-city-form').hidden = true;
     document.getElementById('weather-error').hidden = true;
+    const forecastToggle = document.getElementById('weather-week-toggle');
+    forecastToggle.setAttribute('aria-expanded', 'false');
+    forecastToggle.textContent = 'Показать погоду на неделю';
+    document.getElementById('weather-week-forecast').hidden = true;
     loadCurrentWeather();
 }
 
@@ -547,9 +599,9 @@ async function loadCurrentWeather() {
         latitude: String(weatherLocation.latitude),
         longitude: String(weatherLocation.longitude),
         current: 'temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,cloud_cover,pressure_msl,wind_speed_10m,wind_direction_10m',
-        daily: 'sunrise,sunset',
+        daily: 'sunrise,sunset,weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max',
         timezone: weatherLocation.timezone,
-        forecast_days: '1'
+        forecast_days: '7'
     });
 
     const controller = new AbortController();
@@ -569,6 +621,7 @@ async function loadCurrentWeather() {
         description.textContent = condition;
         icon.textContent = weatherIcon;
         renderWeatherDetails(weather);
+        renderWeatherForecast(weather);
         weatherLastUpdated = formatWeatherTime(current.time);
         updated.textContent = weatherLastUpdated ? `Обновлено в ${weatherLastUpdated}` : 'Данные обновлены';
         toggle.disabled = false;
@@ -599,6 +652,14 @@ function initWeatherWidget() {
         const expanded = toggle.getAttribute('aria-expanded') === 'true';
         toggle.setAttribute('aria-expanded', String(!expanded));
         details.hidden = expanded;
+    };
+    const weekToggle = document.getElementById('weather-week-toggle');
+    const weekForecast = document.getElementById('weather-week-forecast');
+    weekToggle.onclick = () => {
+        const expanded = weekToggle.getAttribute('aria-expanded') === 'true';
+        weekToggle.setAttribute('aria-expanded', String(!expanded));
+        weekToggle.textContent = expanded ? 'Показать погоду на неделю' : 'Скрыть прогноз на неделю';
+        weekForecast.hidden = expanded;
     };
     retry.onclick = () => {
         if (weatherLocation) loadCurrentWeather();

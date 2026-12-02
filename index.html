@@ -79,6 +79,10 @@
                             <span id="weather-description" class="weather-description">Загрузка…</span>
                             <span class="weather-chevron" aria-hidden="true">⌄</span>
                         </button>
+                        <button id="weather-week-toggle" class="weather-week-toggle" type="button" aria-expanded="false" aria-controls="weather-week-forecast" hidden>
+                            Показать погоду на неделю
+                        </button>
+                        <div id="weather-week-forecast" class="weather-week-forecast" hidden></div>
                         <p id="weather-error" class="weather-error" role="alert" hidden></p>
                         <button id="weather-retry" class="weather-retry" type="button" hidden>Повторить загрузку</button>
                         <form id="weather-city-form" class="weather-city-form" hidden>
